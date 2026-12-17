@@ -22,8 +22,20 @@ Recommend (a) if a recent analysis exists, otherwise (c) for speed. Then go to S
 ## Step 2: Requirements
 Follow `.claude/commands/requirements.md`, passing the chosen gap or the user's feature. For an independent feature, make sure the requirements include the "Assumptions to validate" section.
 
-## Step 3: Persona review (in parallel)
-For each file in `personas/`, start a subagent with the Agent tool. Launch them all in one message so they run in parallel. Give each one:
+## Step 3: Select reviewers
+Only personas affected by the feature review it, to save time and tokens.
+
+1. Read `context/impact-areas.md` and decide which impact areas the requirements touch. Use the stories, acceptance criteria and constraints, not just the feature name.
+2. Read only the front matter of each file in `personas/` (the block between the `---` lines), not the full file. Shortlist every persona whose `impact_areas` overlap with the feature's areas.
+3. Use judgement on the shortlist. Remove a persona whose experience the feature would not change in practice, even if a tag matches. Add one whose tags don't match if the feature still affects them, and say why.
+4. Make sure the selection includes at least one persona who uses the product or its insight and, if the feature touches personal data, access or recording, at least one gatekeeper. If fewer than three personas are selected, add the next most affected.
+
+If the user's request included `all personas`, skip the selection and use every persona.
+
+**Checkpoint:** show the impact areas you identified, a table of selected personas with the reason for each, and the personas left out with a one-line reason. Ask the user to confirm, add or remove personas before continuing.
+
+## Step 4: Persona review (in parallel)
+For each selected persona, start a subagent with the Agent tool. Launch them all in one message so they run in parallel. Give each one:
 - The full persona file, and an instruction to answer as that persona, in character, following the guidance in `.claude/commands/voice-of-customer.md`
 - `context/product.md`
 - The full requirements file
@@ -34,10 +46,11 @@ Ask each subagent to return, in this structure:
 3. Anything missing that this persona would expect to see
 4. For an independent feature only: whether this persona would rank it above their most pressing problem, and why
 
-## Step 4: Synthesise
+## Step 5: Synthesise
 Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/persona-review-{DATE}-{feature-slug}.md`, using the same slug as the requirements file, with:
 - The source of the feature (market gap or independent feature)
-- A matrix of stories against personas showing each verdict
+- The impact areas identified and which personas reviewed the feature (and which were left out, with reasons)
+- A matrix of stories against the reviewing personas showing each verdict
 - Themes that came up across several personas
 - Conflicts between personas (for example, a manager wants visibility that a rep sees as surveillance) and a recommended way to handle each one
 - Every blocker, with the persona's quote
@@ -45,8 +58,8 @@ Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/persona-review-{DA
 
 **Checkpoint:** show the matrix and the blockers, and propose specific changes to the requirements. Ask the user which changes to accept.
 
-## Step 5: Revise
+## Step 6: Revise
 Update the requirements file with the accepted changes. Add a "Revision history" section at the end recording what changed and which persona feedback caused it.
 
-## Step 6: Hand over
+## Step 7: Hand over
 Summarise what changed, what is still unresolved, and which findings most need checking with real customers. Remind the user that persona feedback is simulated. Do not commit or push unless the user asks.

@@ -3,6 +3,7 @@ name: Dr Sarah Chen
 role: Medical Science Liaison
 organisation: Novex Biopharma (fictional)
 group: Field users
+impact_areas: [medical-affairs, field-admin, recording-consent, individual-scoring]
 summary: In a proposed ADVANCE AI pilot for MSLs. Will support it if it saves her writing notes and shows where her insights go.
 ---
 

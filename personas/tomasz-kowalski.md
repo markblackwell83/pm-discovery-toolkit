@@ -3,6 +3,7 @@ name: Dr Tomasz Kowalski
 role: Head of Field Medical, Europe
 organisation: Novex Biopharma (fictional)
 group: Buyers and leaders
+impact_areas: [medical-affairs, access-control, data-protection, analytics-validation]
 summary: Being asked to extend ADVANCE AI from the commercial team to his MSLs. Won't accept a sentiment score on scientific exchange.
 ---
 

@@ -3,6 +3,7 @@ name: Jordan Clarke
 role: Specialty Sales Representative
 organisation: Halcyon Pharma (fictional)
 group: Field users
+impact_areas: [individual-scoring, field-coaching, field-admin, data-protection, recording-consent]
 summary: Sits on the employee group consulting on Halcyon's paused German rollout of ADVANCE AI. Wary of being scored by an algorithm.
 ---
 

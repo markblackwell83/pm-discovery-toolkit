@@ -3,6 +3,7 @@ name: Kevin Brennan
 role: Area Business Director, Northeast US
 organisation: Halcyon Pharma US (fictional)
 group: Buyers and leaders
+impact_areas: [us-market, recording-consent, commercial-value, field-coaching]
 summary: Evaluating ADVANCE AI for the US. His field is mostly face to face, his states need all-party consent, and Veeva is already in the room.
 ---
 

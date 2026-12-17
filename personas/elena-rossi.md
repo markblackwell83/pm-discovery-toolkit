@@ -3,6 +3,7 @@ name: Dr Elena Rossi
 role: Head of Commercial Insights and Analytics, Europe
 organisation: Corvane Pharma (fictional)
 group: Insight users
+impact_areas: [analytics-validation, commercial-value, integrations]
 summary: A data scientist who has to tell Helen whether APEX is worth renewing. Wants the methodology and the raw data, not a dashboard.
 ---
 

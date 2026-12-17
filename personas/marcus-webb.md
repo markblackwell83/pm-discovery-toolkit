@@ -3,6 +3,7 @@ name: Marcus Webb
 role: Director, Commercial Technology
 organisation: Corvane Pharma (fictional)
 group: Gatekeepers
+impact_areas: [integrations, access-control]
 summary: Owns Vault CRM and every integration into it. Wants fewer vendors, not more, and won't let anything slow the CRM down.
 ---
 

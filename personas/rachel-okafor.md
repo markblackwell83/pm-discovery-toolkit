@@ -3,6 +3,7 @@ name: Rachel Okafor
 role: Regional Sales Manager
 organisation: Halcyon Pharma (fictional)
 group: Buyers and leaders
+impact_areas: [field-coaching, individual-scoring, integrations]
 summary: Gets an APEX report every month and rarely opens it. Needs to know who to coach on what this week.
 ---
 

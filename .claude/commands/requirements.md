@@ -8,7 +8,7 @@ Feature from the user (may be empty): $ARGUMENTS
 
 ## Step 1: Load context
 - Read `context/product.md`.
-- Read every file in `personas/` so the stories are written for real user needs, not generic ones.
+- Read `context/impact-areas.md` and the front matter of each file in `personas/` (the block between the `---` lines). Once the opportunity is clear, read in full only the personas whose `impact_areas` it touches, so the stories are written for real user needs without loading every persona.
 - Read the most recent `outputs/market-analysis-*.md` if one exists.
 
 Then decide the mode:

@@ -66,6 +66,8 @@ To use it for your own product, replace `context/product.md` and the files in `p
 
 **Parallel review, then synthesis.** `/discovery-loop` gives each persona its own agent so their feedback stays independent, then compares the results. The most useful output is usually the conflicts between personas, for example a manager wanting visibility that a rep sees as surveillance.
 
+**Only affected personas review a feature.** With twelve personas, sending every feature to everyone wastes tokens and fills the review with "this doesn't affect me". Each persona is tagged with the impact areas they care about, from a fixed list in `context/impact-areas.md`. The loop matches the feature against those tags using only each persona's short front matter, applies judgement on top, and makes sure at least one user and, where data or access is involved, one gatekeeper are included. It then shows who is in and who is out before any agents start, so the PM can adjust. For example, a single sign-on feature goes to the CRM owner, the data protection officer and the medical lead, not the doctor or the brand lead.
+
 **A human makes the decisions.** The loop stops for the PM to choose which gap to pursue and which changes to accept. The agents do the research, drafting and critique. They don't decide.
 
 ## What went wrong, and what I changed
@@ -87,8 +89,8 @@ To use it for your own product, replace `context/product.md` and the files in `p
 
 ```
 .claude/commands/   The four commands
-context/            Product context read by every command
-personas/           One file per simulated customer
+context/            Product context and the list of impact areas
+personas/           One file per simulated customer, tagged by impact area
 outputs/            Generated analyses, requirements and reviews
 ```
 
