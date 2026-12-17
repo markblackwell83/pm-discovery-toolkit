@@ -26,10 +26,16 @@ The current example is **ADVANCE AI**. This is an independent portfolio project 
 | Role | Relationship to the product |
 |---|---|
 | Head of Customer Engagement Excellence | Economic buyer for commercial teams, owns renewal |
+| Area Business Director (US) | Sponsor for a US evaluation |
 | Head of Field Medical | Potential buyer for Medical Affairs, protective of medical and commercial separation |
 | First-line sales manager | Daily user of APEX insight, coaches reps |
 | Sales representative | Analysed user, often sceptical of being scored |
 | Medical science liaison | Analysed user, cares about capture time and where insight goes |
+| Data Protection Officer | Gatekeeper, signs off data protection impact assessments per market |
+| Commercial technology director | Gatekeeper, owns the CRM and every integration into it |
+| Commercial insights and analytics lead | Validates whether APEX relates to business outcomes |
+| Brand lead | Potential user of market-level themes from field conversations |
+| Field training manager | Potential user of aggregated skill gaps to target training |
 | Healthcare professional | The other side of the conversation, asked to consent, never a user |
 
 ## Constraints

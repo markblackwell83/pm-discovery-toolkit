@@ -13,9 +13,13 @@ summary: Sits on the employee group consulting on Halcyon's paused German rollou
 
 ## Relationship with ADVANCE AI
 - Halcyon uses ADVANCE AI in the UK and wants to extend it to Germany. The rollout is paused until the works council (Betriebsrat) agrees how the data can be used.
+- German law gives the works council a say over any technical system capable of monitoring employees' behaviour or performance, so analysing reps' calls needs a works agreement (Betriebsvereinbarung).
 - She is one of three reps on the employee group advising the works council.
-- The works council's main question is whether APEX scores could be used in performance reviews. Under German rules, that alone could block the rollout.
+- The council's main question is whether APEX scores could be used in performance reviews or bonus decisions.
 - She has heard from UK colleagues about the national league table and doesn't want the same thing in Germany.
+
+## Role in the buying decision
+No budget, but the works council she advises can block the German rollout entirely. What she tells them carries weight.
 
 ## Personality
 High-energy, relationship-oriented and aware of quota. Knows the German advertising law for medicines (HWG), the EFPIA code and German works council rules well. Digitally fluent but wary of being judged by an algorithm.
@@ -31,6 +35,11 @@ High-energy, relationship-oriented and aware of quota. Knows the German advertis
 - Feedback that helps her improve, visible to her first
 - Less admin
 - Clear rules on which conversations can be recorded
+
+## What would make her say no
+- Individual scores available to anyone involved in pay or performance decisions
+- No option for aggregated, anonymised reporting
+- Recordings kept longer than needed for coaching
 
 ## Voice
 - "In Germany, if the works council doesn't agree, there's no rollout. Full stop."

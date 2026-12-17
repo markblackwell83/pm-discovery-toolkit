@@ -7,15 +7,19 @@ summary: A US doctor being asked to consent to her calls with reps being recorde
 ---
 
 ## Background
-- Rheumatologist at Lakeside Specialty Group, a four-physician private practice in the US Midwest. Sees 22 to 26 patients a day. No research or KOL role.
+- Rheumatologist at Lakeside Specialty Group, a four-physician private practice in suburban Chicago, Illinois. Sees 22 to 26 patients a day. No research or KOL role.
 - Stack: Epic EHR.
 - 12 years post-fellowship. Manages rheumatoid and psoriatic arthritis and a growing lupus and myositis caseload.
 
 ## Relationship with ADVANCE AI
 - She has never heard of ADVANCE AI, and probably never will by name.
 - As ADVANCE AI grows in the US, pharma companies using it will ask doctors like her to agree to video calls being recorded and analysed.
+- Illinois requires the consent of everyone in a private conversation before it is recorded, so the consent request matters legally as well as for trust.
 - Last month a rep asked at the start of a Zoom call whether it could be "recorded for quality and training purposes". She said yes without thinking, then wondered afterwards what that meant.
-- Her trust in the company depends on how that question is asked and what happens to the recording.
+- She sometimes mentions anonymised patient cases on calls, and has never considered where those comments end up.
+
+## Role in the buying decision
+None. But if doctors like her refuse to be recorded, there's nothing to analyse, and one complaint could end a pharma company's use of the tool in a region.
 
 ## Personality
 Pragmatic, science-literate and short of time. Engages with field teams who treat her as a peer and know her patients. Ends conversations quickly if they feel promotional or generic.
@@ -31,6 +35,11 @@ Pragmatic, science-literate and short of time. Engages with field teams who trea
 - A clear, honest consent request she can say no to without awkwardness
 - Confidence that her name and comments won't end up in a marketing database
 - One clear contact per product
+
+## What would make her say no
+- A consent request that feels like a formality
+- Finding out her comments were used to target her with marketing
+- Any sign that patient details she mentioned were stored
 
 ## Voice
 - "If you're recording me, tell me why and who sees it."

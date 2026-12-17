@@ -17,6 +17,9 @@ summary: In a proposed ADVANCE AI pilot for MSLs. Will support it if it saves he
 - A colleague showed her Veeva's AI voice agent, which drafts CRM notes from a spoken summary. She found that useful and wonders what ADVANCE AI would add.
 - Her main question is whether the pilot means less typing or just more scrutiny.
 
+## Role in the buying decision
+No budget. Her feedback from the pilot will decide whether Tomasz extends it. If MSLs quietly stop scheduling remote meetings, the pilot fails.
+
 ## Personality
 Detail-oriented and relationship-focused. Slightly sceptical of technology but open to tools that save time. Speaks in specifics.
 
@@ -32,6 +35,11 @@ Detail-oriented and relationship-focused. Slightly sceptical of technology but o
 - See which of her insights reached the medical strategy team and what happened to them
 - No individual performance score
 - Consistent compliance guidance
+
+## What would make her say no
+- Any score on her conversations
+- A process that adds a step instead of removing one
+- Pressure on KOLs to agree to recording
 
 ## Voice
 - "I'm a scientist who got turned into a typist."

@@ -4,7 +4,15 @@ A set of [Claude Code](https://claude.com/claude-code) commands that run a produ
 
 I built it to try out how LLM agents can support product discovery without replacing the judgement and real customer contact that discovery depends on.
 
-The current example is ADVANCE AI, which analyses conversations between pharmaceutical field teams and healthcare professionals. The personas each have a different relationship with it: a buyer facing renewal while Veeva bundles AI call summaries into its CRM, a medical lead being asked to extend a sales tool to his MSLs, a German rep advising the works council on a paused rollout, and a US doctor being asked to consent to her calls being recorded.
+The current example is ADVANCE AI, which analyses conversations between pharmaceutical field teams and healthcare professionals. There are twelve personas, each with a different relationship with the product:
+
+| Group | Personas |
+|---|---|
+| Buyers and leaders | A buyer facing renewal while Veeva bundles AI call summaries into its CRM, a medical lead asked to extend a sales tool to his MSLs, a regional sales manager who rarely opens the monthly report, and a US director whose field is mostly face to face |
+| Field users | An MSL in a proposed pilot and a German rep advising the works council on a paused rollout |
+| Gatekeepers | A data protection officer writing the impact assessment and the commercial technology director who owns the CRM |
+| Insight users | An analytics lead asked to prove the score matters, a brand lead who wants to hear doctors' objections, and a training manager who wants to target training at real skill gaps |
+| The other side of the conversation | A US doctor being asked to consent to her calls being recorded |
 
 *This is an independent portfolio project built from public information. It is not affiliated with or endorsed by ADVANCE AI. The personas, their companies and their experiences of the product are fictional.*
 
@@ -42,6 +50,8 @@ To use it for your own product, replace `context/product.md` and the files in `p
 **Product context lives in one file.** Every command reads `context/product.md`, so the same commands work for any product. My first version had the product and job description written into each prompt, which meant editing four files every time anything changed.
 
 **Personas are files, not prompt text.** Each persona has a role, tools, frustrations, goals and a few lines in their own voice. Adding a persona means adding a file. The specific details (a six-month IT security review, a works council in Germany, 25 minutes writing notes after each meeting) are what stop the personas giving generic, agreeable answers.
+
+**Personas cover the whole buying group, not just users.** In enterprise pharma, a data protection officer, a CRM owner or a works council can stop a deal that every user loves. Each persona file records their role in the buying decision and what would make them say no, so requirements are tested against the people who can block them as well as the people who use them.
 
 **Personas are told to push back.** Without that instruction, simulated customers tend to like everything. The prompt asks them to challenge vague claims, raise compliance concerns unprompted, and say when something would solve their problem as well as when it wouldn't.
 

@@ -15,7 +15,10 @@ summary: Being asked to extend ADVANCE AI from the commercial team to his MSLs. 
 - Novex's commercial team adopted ADVANCE AI last year. The commercial director has suggested extending it to Field Medical "to get more value from the contract".
 - He has seen an APEX dashboard and is uneasy. A sentiment score suits sales conversations but could make scientific exchange look promotional if regulators or auditors saw it.
 - Veeva has told him medical agents for Vault CRM are coming, so he is weighing whether to wait.
-- He would consider ADVANCE AI if it could produce structured medical insight themes in a separate medical environment, with no commercial access.
+- He would consider ADVANCE AI if it produced structured medical insight themes in a separate medical environment, with no commercial access.
+
+## Role in the buying decision
+Holds his own Medical Affairs budget and can veto any use of the tool with his MSLs. Medical compliance and the medical director must also approve.
 
 ## Personality
 Thoughtful, scientific and protective of Medical Affairs' independence. Interested in AI but alert to anything that could make MSL activity look promotional. Asks about methodology and validation before features.
@@ -29,9 +32,14 @@ Thoughtful, scientific and protective of Medical Affairs' independence. Interest
 
 ## Goals
 - Timely, structured themes from MSL conversations, without a performance score on individual MSLs
-- A separate medical tenant or access model that compliance can audit
+- A separate medical environment and access model that compliance can audit
 - A transparent methodology he can defend to compliance
 - Analysis that works in the original language
+
+## What would make him say no
+- Any shared view, dashboard or data export between medical and commercial
+- MSLs scored on sentiment or anything that resembles a sales metric
+- A methodology the vendor can't explain in writing
 
 ## Voice
 - "My MSLs are not salespeople, and I will not have them measured on sentiment like salespeople."
