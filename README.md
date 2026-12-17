@@ -26,8 +26,9 @@ flowchart LR
     C --> D["/requirements"]
     C2 --> D
     D --> E["Persona review<br/>(one agent per persona, in parallel)"]
-    E --> F{PM accepts changes}
-    F --> G[Revised requirements]
+    E --> F{PM decides}
+    F -->|accept all or some| G[Revised requirements]
+    F -->|close without changes| G2[Requirements unchanged,<br/>feedback recorded]
     D -.-> H["/voice-of-customer<br/>(interactive interview)"]
     H -.-> G
 ```
@@ -68,7 +69,7 @@ To use it for your own product, replace `context/product.md` and the files in `p
 
 **Only affected personas review a feature.** With twelve personas, sending every feature to everyone wastes tokens and fills the review with "this doesn't affect me". Each persona is tagged with the impact areas they care about, from a fixed list in `context/impact-areas.md`. The loop matches the feature against those tags using only each persona's short front matter, applies judgement on top, and makes sure at least one user and, where data or access is involved, one gatekeeper are included. It then shows who is in and who is out before any agents start, so the PM can adjust. For example, a single sign-on feature goes to the CRM owner, the data protection officer and the medical lead, not the doctor or the brand lead.
 
-**A human makes the decisions.** The loop stops for the PM to choose which gap to pursue and which changes to accept. The agents do the research, drafting and critique. They don't decide.
+**A human makes the decisions.** The loop stops for the PM to choose which gap to pursue and which changes to accept. The PM can also close the loop without changing anything, for example to check the feedback with real customers first. The requirements stay as they are, and the revision history records that they were reviewed, the reason, and the changes that weren't applied. The agents do the research, drafting and critique. They don't decide.
 
 ## What went wrong, and what I changed
 

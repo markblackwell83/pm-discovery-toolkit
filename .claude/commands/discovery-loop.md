@@ -56,10 +56,23 @@ Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/persona-review-{DA
 - Every blocker, with the persona's quote
 - For an independent feature: which assumptions the personas supported, which they challenged, and an honest view on whether the feature is worth pursuing compared with the gaps in the market analysis
 
-**Checkpoint:** show the matrix and the blockers, and propose specific changes to the requirements. Ask the user which changes to accept.
+**Checkpoint:** show the matrix and the blockers, and propose specific changes to the requirements as a numbered list. Ask the user to choose one of:
+- **Accept all** of the proposed changes
+- **Accept some**, by number, with any edits to them
+- **Close without changes**, keeping the requirements as they are and ending the loop. Use this when the PM wants to record the feedback without acting on it yet, for example to validate it with real customers first or because they disagree with it.
 
-## Step 6: Revise
-Update the requirements file with the accepted changes. Add a "Revision history" section at the end recording what changed and which persona feedback caused it.
+If the user chooses to close without changes, ask for an optional one-line reason, but don't insist on one.
+
+## Step 6: Revise or close
+**If changes were accepted:** update the requirements file with them. Add a "Revision history" section at the end recording the date, what changed and which persona feedback caused it.
+
+**If the user closed without changes:** leave the stories, acceptance criteria and spec untouched. Add a "Revision history" section at the end (or a new entry in it) recording:
+- The date and a link to the persona review
+- "Reviewed by personas. No changes made."
+- The user's reason, if they gave one
+- The proposed changes that were not applied, as a short list, so they can be picked up later
+
+Then add a line at the end of the persona review: "Outcome: closed without changes on {DATE}", with the reason if given.
 
 ## Step 7: Hand over
-Summarise what changed, what is still unresolved, and which findings most need checking with real customers. Remind the user that persona feedback is simulated. Do not commit or push unless the user asks.
+Summarise what changed, or confirm that nothing changed and the loop is closed. Then list what is still unresolved and which findings most need checking with real customers. Remind the user that persona feedback is simulated. Do not commit or push unless the user asks.
