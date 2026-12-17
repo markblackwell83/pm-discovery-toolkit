@@ -97,4 +97,4 @@ outputs/            Generated analyses, requirements and reviews
 
 ## Author
 
-Mark Blackwell, Senior Product Manager. [LinkedIn](https://www.linkedin.com/in/REPLACE-WITH-YOUR-PROFILE)
+Mark Blackwell, Senior Product Manager. [LinkedIn](https://www.linkedin.com/in/mark-blackwell-pdm)
