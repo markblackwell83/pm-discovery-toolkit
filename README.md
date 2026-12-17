@@ -25,12 +25,15 @@ flowchart LR
     I[PM's own feature idea] --> C2{Optional: check against<br/>market analysis}
     C --> D["/requirements"]
     C2 --> D
-    D --> E["Persona review<br/>(one agent per persona, in parallel)"]
+    D --> S["Select affected personas<br/>+ missed-reviewer check"]
+    S --> E["Persona review<br/>(one agent per persona, in parallel,<br/>every verdict cites the persona file)"]
     E --> F{PM decides}
     F -->|accept all or some| G[Revised requirements]
+    G --> R["Confirmation round<br/>(only personas who raised concerns)"]
     F -->|close without changes| G2[Requirements unchanged,<br/>feedback recorded]
+    R --> IG[Real customer interview guide]
+    G2 --> IG
     D -.-> H["/voice-of-customer<br/>(interactive interview)"]
-    H -.-> G
 ```
 
 There are two ways in. You can let the market analysis find a gap, or bring your own feature idea and test it against the personas, with or without the market analysis as a check. An idea that didn't come from research gets an extra "Assumptions to validate" section, and the persona review says honestly whether it beats the gaps the market analysis found.
@@ -40,7 +43,7 @@ There are two ways in. You can let the market analysis find a gap, or bring your
 | `/market-analysis` | Researches competitors, trends and gaps on the web, with a source for every claim, and checks the previous analysis for anything that no longer holds | `outputs/market-analysis-{date}.md` |
 | `/requirements [feature]` | Writes user stories, Given/When/Then acceptance criteria and a one-page spec, either for a gap from the market analysis or for a feature you describe | `outputs/requirements-{date}-{feature}.md` |
 | `/voice-of-customer` | Runs an interactive interview with one persona, who can stress-test a story or react to a pitch | `outputs/voc-{persona}-{date}.md` |
-| `/discovery-loop [feature]` | Chains the steps together, sends the requirements to every persona in parallel, combines the feedback and revises the stories. Add a feature description to start from your own idea | `outputs/persona-review-{date}-{feature}.md` |
+| `/discovery-loop [feature]` | Chains the steps together, sends the requirements to the affected personas in parallel, combines the feedback, revises the stories, checks the revisions with the personas who raised concerns and writes a guide for real customer interviews. Add a feature description to start from your own idea | `outputs/persona-review-{date}-{feature}.md`, `outputs/interview-guide-{date}-{feature}.md` |
 
 ## Getting started
 
@@ -50,6 +53,8 @@ There are two ways in. You can let the market analysis find a gap, or bring your
    - `/discovery-loop` to start from market analysis
    - `/discovery-loop` followed by a feature description to test your own idea, for example `/discovery-loop let reps see their own call feedback before their manager does`
    - any single command from the table above
+
+Add `all personas` to send a feature to every persona, or `persona model: haiku` (or `opus`) to change the model the persona agents use. The default is `sonnet`.
 
 To use it for your own product, replace `context/product.md` and the files in `personas/`. The commands read whatever is there, so nothing else needs to change.
 
@@ -67,7 +72,17 @@ To use it for your own product, replace `context/product.md` and the files in `p
 
 **Parallel review, then synthesis.** `/discovery-loop` gives each persona its own agent so their feedback stays independent, then compares the results. The most useful output is usually the conflicts between personas, for example a manager wanting visibility that a rep sees as surveillance.
 
-**Only affected personas review a feature.** With twelve personas, sending every feature to everyone wastes tokens and fills the review with "this doesn't affect me". Each persona is tagged with the impact areas they care about, from a fixed list in `context/impact-areas.md`. The loop matches the feature against those tags using only each persona's short front matter, applies judgement on top, and makes sure at least one user and, where data or access is involved, one gatekeeper are included. It then shows who is in and who is out before any agents start, so the PM can adjust. For example, a single sign-on feature goes to the CRM owner, the data protection officer and the medical lead, not the doctor or the brand lead.
+**Only affected personas review a feature.** With twelve personas, sending every feature to everyone wastes tokens and fills the review with "this doesn't affect me". Each persona is tagged with the impact areas they care about, from a fixed list in `context/impact-areas.md`. The loop matches the feature against those tags using only each persona's short front matter, applies judgement on top, and makes sure at least one user and, where data or access is involved, one gatekeeper are included. It then shows who is in and who is out before any agents start, so the PM can adjust. For example, a single sign-on feature goes to the CRM owner, the data protection officer and the medical lead, not the brand lead.
+
+**A check for the reviewers that tags miss.** The first SSO run used all twelve personas. Tag matching alone would have left out the rheumatologist, yet she found a real gap: nothing in the access model limited who could see a doctor's name and comments. People who are affected without being users are easy to miss, so before any agents start the loop reads the "what would make them say no" section of each excluded persona and adds anyone the feature could trigger. That keeps most of the token saving without losing the person whose data is being processed.
+
+**Every verdict has to cite the persona file.** In the first SSO review, all twelve personas supported the main story. That might be right, or it might be simulated customers being agreeable. Each verdict now has to quote the line in the persona file that drives it, and each persona has to suggest at least one change even to stories they support. A persona with nothing in their file to go on has to say "no direct stake" rather than invent a view. The synthesis checks the quotes against the files and flags any that don't match.
+
+**A confirmation round, only where it's needed.** Accepting changes doesn't prove they fixed anything. After a revision, the loop sends the changed stories back only to the personas who raised concerns or blockers about them, and asks whether each issue is resolved. It allows one more revision at most, then records anything still open.
+
+**Persona agents run on a smaller model.** Playing a well-described persona doesn't need the most capable model, so persona agents default to Sonnet and the synthesis, which needs the most judgement, stays on the main model. This probably saves more than persona selection does.
+
+**The output is a plan for real research.** Every loop ends with an interview guide for real customers. It turns the challenged assumptions and persona conflicts into questions about past behaviour, says who to recruit, and sets out what evidence would change the decision. The simulation makes the real interviews sharper. It doesn't replace them.
 
 **A human makes the decisions.** The loop stops for the PM to choose which gap to pursue and which changes to accept. The PM can also close the loop without changing anything, for example to check the feedback with real customers first. The requirements stay as they are, and the revision history records that they were reviewed, the reason, and the changes that weren't applied. The agents do the research, drafting and critique. They don't decide.
 
@@ -78,7 +93,7 @@ To use it for your own product, replace `context/product.md` and the files in `p
 - checks what each vendor says it does before including it
 - compares each run against the previous one and explains anything added or removed
 
-**Simulated feedback can look like evidence.** Persona feedback is useful for preparing better questions and spotting likely objections, but it reflects the persona file rather than real customers. The commands label it as simulated and end by listing what needs checking with real users.
+**Simulated feedback can look like evidence.** Persona feedback is useful for preparing better questions and spotting likely objections, but it reflects the persona file rather than real customers. The commands label it as simulated, require every verdict to cite its persona file, and end with an interview guide for checking the findings with real users.
 
 ## Limitations
 

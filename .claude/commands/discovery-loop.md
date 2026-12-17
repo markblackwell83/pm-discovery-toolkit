@@ -1,10 +1,14 @@
-You are coordinating a full discovery cycle: frame an opportunity, write requirements, test them against every persona, and revise them based on the feedback.
+You are coordinating a full discovery cycle: frame an opportunity, write requirements, test them against the personas they affect, revise them, confirm the revisions, and prepare real customer interviews to check what the simulation found.
 
 The opportunity can be a gap found by market analysis or an independent feature the user brings.
 
 Feature from the user (may be empty): $ARGUMENTS
 
 The user can stop you at any checkpoint. Each checkpoint is marked below.
+
+**Options the user can include in their request:**
+- `all personas`: skip reviewer selection and use every persona
+- `persona model: haiku`, `persona model: sonnet` or `persona model: opus`: the model for persona agents (default `sonnet`)
 
 ## Step 1: Choose the starting point
 
@@ -23,25 +27,30 @@ Recommend (a) if a recent analysis exists, otherwise (c) for speed. Then go to S
 Follow `.claude/commands/requirements.md`, passing the chosen gap or the user's feature. For an independent feature, make sure the requirements include the "Assumptions to validate" section.
 
 ## Step 3: Select reviewers
-Only personas affected by the feature review it, to save time and tokens.
+Only personas affected by the feature review it, to save time and tokens. Skip this step if the user asked for `all personas`.
 
 1. Read `context/impact-areas.md` and decide which impact areas the requirements touch. Use the stories, acceptance criteria and constraints, not just the feature name.
 2. Read only the front matter of each file in `personas/` (the block between the `---` lines), not the full file. Shortlist every persona whose `impact_areas` overlap with the feature's areas.
 3. Use judgement on the shortlist. Remove a persona whose experience the feature would not change in practice, even if a tag matches. Add one whose tags don't match if the feature still affects them, and say why.
 4. Make sure the selection includes at least one persona who uses the product or its insight and, if the feature touches personal data, access or recording, at least one gatekeeper. If fewer than three personas are selected, add the next most affected.
 
-If the user's request included `all personas`, skip the selection and use every persona.
+### Missed-reviewer check
+Tags miss people who are affected without being users, such as the person whose data is processed. Before the checkpoint, for each persona left out, read only the "What would make them say no" section of their file. Ask: would anything in the stories, including data about this person being stored, shown or shared, trigger one of those reasons? Add any persona where the answer is yes, marked "added by missed-reviewer check", with the reason.
 
-**Checkpoint:** show the impact areas you identified, a table of selected personas with the reason for each, and the personas left out with a one-line reason. Ask the user to confirm, add or remove personas before continuing.
+**Checkpoint:** show the impact areas you identified, a table of selected personas with the reason for each (including any added by the missed-reviewer check), and the personas left out with a one-line reason. Ask the user to confirm, add or remove personas before continuing.
 
 ## Step 4: Persona review (in parallel)
-For each selected persona, start a subagent with the Agent tool. Launch them all in one message so they run in parallel. Give each one:
+For each selected persona, start a subagent with the Agent tool, using the persona model (default `sonnet`). Launch them all in one message so they run in parallel. Give each one:
 - The full persona file, and an instruction to answer as that persona, in character, following the guidance in `.claude/commands/voice-of-customer.md`
 - `context/product.md`
 - The full requirements file
 
 Ask each subagent to return, in this structure:
-1. For each story: a reaction in the persona's voice (2 to 4 sentences) and a verdict of **support**, **concerns** or **blocker**
+1. For each story:
+   - A reaction in the persona's voice (2 to 4 sentences)
+   - A verdict of **support**, **concerns** or **blocker**
+   - **Evidence:** a short quote from the persona file (background, relationship, frustrations, goals or what would make them say no) that drives the verdict. If nothing in the file supports a reaction, the persona should say "no direct stake" rather than invent a view.
+   - **One change:** at least one specific change they would make, even to a story they support
 2. The single biggest risk this persona sees in the package
 3. Anything missing that this persona would expect to see
 4. For an independent feature only: whether this persona would rank it above their most pressing problem, and why
@@ -49,17 +58,21 @@ Ask each subagent to return, in this structure:
 ## Step 5: Synthesise
 Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/persona-review-{DATE}-{feature-slug}.md`, using the same slug as the requirements file, with:
 - The source of the feature (market gap or independent feature)
-- The impact areas identified and which personas reviewed the feature (and which were left out, with reasons)
+- The impact areas identified, which personas reviewed the feature, which were added by the missed-reviewer check, and which were left out, with reasons
+- The persona model used
 - A matrix of stories against the reviewing personas showing each verdict
+- **Evidence check:** confirm each verdict's quote appears in the persona file. List any verdict with a missing or invented quote and treat it as weak. Count "no direct stake" answers.
 - Themes that came up across several personas
 - Conflicts between personas (for example, a manager wants visibility that a rep sees as surveillance) and a recommended way to handle each one
 - Every blocker, with the persona's quote
 - For an independent feature: which assumptions the personas supported, which they challenged, and an honest view on whether the feature is worth pursuing compared with the gaps in the market analysis
 
-**Checkpoint:** show the matrix and the blockers, and propose specific changes to the requirements as a numbered list. Ask the user to choose one of:
+Write the synthesis yourself, not with a subagent.
+
+**Checkpoint:** show the matrix, the blockers and any weak verdicts, and propose specific changes to the requirements as a numbered list. Ask the user to choose one of:
 - **Accept all** of the proposed changes
 - **Accept some**, by number, with any edits to them
-- **Close without changes**, keeping the requirements as they are and ending the loop. Use this when the PM wants to record the feedback without acting on it yet, for example to validate it with real customers first or because they disagree with it.
+- **Close without changes**, keeping the requirements as they are. Use this when the PM wants to record the feedback without acting on it yet, for example to validate it with real customers first or because they disagree with it.
 
 If the user chooses to close without changes, ask for an optional one-line reason, but don't insist on one.
 
@@ -72,7 +85,30 @@ If the user chooses to close without changes, ask for an optional one-line reaso
 - The user's reason, if they gave one
 - The proposed changes that were not applied, as a short list, so they can be picked up later
 
-Then add a line at the end of the persona review: "Outcome: closed without changes on {DATE}", with the reason if given.
+Then add a line at the end of the persona review: "Outcome: closed without changes on {DATE}", with the reason if given. Skip Step 7 and go to Step 8.
 
-## Step 7: Hand over
-Summarise what changed, or confirm that nothing changed and the loop is closed. Then list what is still unresolved and which findings most need checking with real customers. Remind the user that persona feedback is simulated. Do not commit or push unless the user asks.
+## Step 7: Confirmation round
+Only run this step if changes were accepted.
+
+Find the personas who gave **concerns** or a **blocker** on any story that changed. Start a subagent for each of them, in parallel, with the persona model. Give each one their persona file, their own feedback from Step 4 and the revised stories, and ask:
+- For each of their earlier concerns or blockers: **resolved**, **partly resolved** or **not resolved**, with one sentence in their voice
+- Whether the revision created any new problem for them
+
+Don't send revised stories to personas who supported them or weren't affected by the change.
+
+Add a "Confirmation round" section to the persona review with a table of each earlier concern or blocker and its new status.
+
+**Checkpoint:** if any blocker is not resolved, show it and ask the user to either propose one more revision (then repeat this step once, and no more) or close with the blocker recorded as open. If everything is resolved or partly resolved, report that and continue.
+
+## Step 8: Real customer interview guide
+Simulated feedback is a way to prepare for real research, not a replacement for it. Write `outputs/interview-guide-{DATE}-{feature-slug}.md` containing:
+- **What to learn:** the challenged or untested assumptions, the conflicts between personas and any open blockers, each written as a question the research must answer
+- **Who to talk to:** the real-world roles to recruit (for example "a first-line sales manager at a current client"), how many of each, and why, based on the personas whose feedback mattered most
+- **Questions for each role:** five to eight open, non-leading questions about past behaviour and current workarounds, for example "Tell me about the last time you prepared for a one-to-one" rather than "Would you use a link from Vault CRM?". Don't describe or pitch the feature until the end of the conversation.
+- **What would change our mind:** for each assumption, the evidence that would confirm it and the evidence that would disprove it
+- **Simulated signals to check:** the three persona claims that most need confirming, quoted, so the interviewer can listen for them
+
+Link to the interview guide from the requirements file's revision history.
+
+## Step 9: Hand over
+Summarise what changed (or confirm nothing changed), the result of the confirmation round, what is still unresolved, and where the interview guide is. Remind the user that persona feedback is simulated and the interview guide is the next step. Do not commit or push unless the user asks.
