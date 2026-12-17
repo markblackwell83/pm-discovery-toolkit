@@ -22,7 +22,9 @@ The current example is ADVANCE AI, which analyses conversations between pharmace
 flowchart LR
     A[Product context] --> B["/market-analysis"]
     B --> C{PM picks a gap}
+    I[PM's own feature idea] --> C2{Optional: check against<br/>market analysis}
     C --> D["/requirements"]
+    C2 --> D
     D --> E["Persona review<br/>(one agent per persona, in parallel)"]
     E --> F{PM accepts changes}
     F --> G[Revised requirements]
@@ -30,18 +32,23 @@ flowchart LR
     H -.-> G
 ```
 
+There are two ways in. You can let the market analysis find a gap, or bring your own feature idea and test it against the personas, with or without the market analysis as a check. An idea that didn't come from research gets an extra "Assumptions to validate" section, and the persona review says honestly whether it beats the gaps the market analysis found.
+
 | Command | What it does | Output |
 |---|---|---|
 | `/market-analysis` | Researches competitors, trends and gaps on the web, with a source for every claim, and checks the previous analysis for anything that no longer holds | `outputs/market-analysis-{date}.md` |
-| `/requirements` | Picks one gap from the analysis and writes user stories, Given/When/Then acceptance criteria and a one-page spec | `outputs/requirements-{date}.md` |
+| `/requirements [feature]` | Writes user stories, Given/When/Then acceptance criteria and a one-page spec, either for a gap from the market analysis or for a feature you describe | `outputs/requirements-{date}-{feature}.md` |
 | `/voice-of-customer` | Runs an interactive interview with one persona, who can stress-test a story or react to a pitch | `outputs/voc-{persona}-{date}.md` |
-| `/discovery-loop` | Chains the steps together, sends the requirements to every persona in parallel, combines the feedback and revises the stories | `outputs/persona-review-{date}.md` |
+| `/discovery-loop [feature]` | Chains the steps together, sends the requirements to every persona in parallel, combines the feedback and revises the stories. Add a feature description to start from your own idea | `outputs/persona-review-{date}-{feature}.md` |
 
 ## Getting started
 
 1. Install [Claude Code](https://docs.claude.com/en/docs/claude-code/overview).
 2. Clone this repo and open a terminal in it.
-3. Run `claude`, then type `/discovery-loop` for the full cycle, or any single command from the table above.
+3. Run `claude`, then type one of:
+   - `/discovery-loop` to start from market analysis
+   - `/discovery-loop` followed by a feature description to test your own idea, for example `/discovery-loop let reps see their own call feedback before their manager does`
+   - any single command from the table above
 
 To use it for your own product, replace `context/product.md` and the files in `personas/`. The commands read whatever is there, so nothing else needs to change.
 
