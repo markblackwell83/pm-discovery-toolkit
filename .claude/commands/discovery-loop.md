@@ -24,7 +24,7 @@ Recommend (a) if a recent analysis exists, otherwise (c) for speed. Then go to S
 **Checkpoint:** summarise the top gaps from the analysis in three bullet points, recommend one, and ask the user to choose. Also offer the option to describe their own feature instead.
 
 ## Step 2: Requirements
-Follow `.claude/commands/requirements.md`, passing the chosen gap or the user's feature. For an independent feature, make sure the requirements include the "Assumptions to validate" section.
+Follow `.claude/commands/requirements.md`, passing the chosen gap or the user's feature. This includes checking the claims the requirements depend on. For an independent feature, make sure the requirements include the "Assumptions to validate" section. If any claim was corrected or left unverified, mention it at the next checkpoint.
 
 ## Step 3: Select reviewers
 Only personas affected by the feature review it, to save time and tokens. Skip this step if the user asked for `all personas`.
@@ -37,13 +37,22 @@ Only personas affected by the feature review it, to save time and tokens. Skip t
 ### Missed-reviewer check
 Tags miss people who are affected without being users, such as the person whose data is processed. Before the checkpoint, for each persona left out, read only the "What would make them say no" section of their file. Ask: would anything in the stories, including data about this person being stored, shown or shared, trigger one of those reasons? Add any persona where the answer is yes, marked "added by missed-reviewer check", with the reason.
 
-**Checkpoint:** show the impact areas you identified, a table of selected personas with the reason for each (including any added by the missed-reviewer check), and the personas left out with a one-line reason. Ask the user to confirm, add or remove personas before continuing.
+### Consistency check
+Before any agents run, compare the stories with each selected persona's `organisation`, `markets` and `stack` from their front matter. Flag any story that:
+- names a tool the persona doesn't use (for example Vault CRM for a persona on Veeva CRM, or Teams for a persona on Zoom)
+- places the persona in a company or market they don't belong to (for example a Corvane persona asked about Halcyon's rollout)
+- assumes a regulation or market rule that doesn't apply to the persona's markets
+
+Fix each mismatch in the requirements file before the review, usually by making the wording neutral ("the customer's CRM") or naming both options. Where a fix would change what the story means, don't change it. List it for the checkpoint instead.
+
+**Checkpoint:** show the impact areas you identified, a table of selected personas with the reason for each (including any added by the missed-reviewer check), the personas left out with a one-line reason, and any consistency fixes made or still open. Ask the user to confirm, add or remove personas before continuing.
 
 ## Step 4: Persona review (in parallel)
 For each selected persona, start a subagent with the Agent tool, using the persona model (default `sonnet`). Launch them all in one message so they run in parallel. Give each one:
 - The full persona file, and an instruction to answer as that persona, in character, following the guidance in `.claude/commands/voice-of-customer.md`
 - `context/product.md`
 - The full requirements file
+- An instruction to react as if the feature were offered at their own organisation, with their own tools and markets. If a story still assumes a tool, company or market that isn't theirs, they should say so rather than play along.
 
 Ask each subagent to return, in this structure:
 1. For each story:
@@ -69,21 +78,30 @@ Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/persona-review-{DA
 
 Write the synthesis yourself, not with a subagent.
 
-**Checkpoint:** show the matrix, the blockers and any weak verdicts, and propose specific changes to the requirements as a numbered list. Ask the user to choose one of:
+### Rank the proposed changes
+Propose specific changes to the requirements, numbered continuously and grouped:
+- **Must:** resolves a blocker, or a condition a persona said would become a blocker. Every blocker needs at least one Must change, or an explicit note that no change can resolve it.
+- **Should:** resolves concerns raised by two or more personas, or a conflict between personas
+- **Could:** an improvement raised by one persona, or a nice-to-have
+
+Within each group, order changes by how many personas they help. For each change, name the personas and the blocker or theme it addresses. Keep the full list in the persona review, grouped the same way.
+
+**Checkpoint:** show the matrix, the blockers and any weak verdicts. Then show the Must changes in full, and the Should and Could changes as one line each. Ask the user to choose one of:
 - **Accept all** of the proposed changes
+- **Accept all Must changes**, or **Must and Should**
 - **Accept some**, by number, with any edits to them
 - **Close without changes**, keeping the requirements as they are. Use this when the PM wants to record the feedback without acting on it yet, for example to validate it with real customers first or because they disagree with it.
 
 If the user chooses to close without changes, ask for an optional one-line reason, but don't insist on one.
 
 ## Step 6: Revise or close
-**If changes were accepted:** update the requirements file with them. Add a "Revision history" section at the end recording the date, what changed and which persona feedback caused it.
+**If changes were accepted:** update the requirements file with them. Add a "Revision history" section at the end recording the date, what changed and which persona feedback caused it. List any changes that were not accepted, still grouped as Must, Should and Could, and say plainly if a Must change was declined, because that leaves a blocker open.
 
 **If the user closed without changes:** leave the stories, acceptance criteria and spec untouched. Add a "Revision history" section at the end (or a new entry in it) recording:
 - The date and a link to the persona review
 - "Reviewed by personas. No changes made."
 - The user's reason, if they gave one
-- The proposed changes that were not applied, as a short list, so they can be picked up later
+- The proposed changes that were not applied, grouped as Must, Should and Could, so they can be picked up later
 
 Then add a line at the end of the persona review: "Outcome: closed without changes on {DATE}", with the reason if given. Skip Step 7 and go to Step 8.
 

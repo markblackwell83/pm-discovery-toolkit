@@ -25,16 +25,32 @@ Then decide the mode:
 - How it relates to the market analysis, if one exists: does it address a gap, do competitors already offer it, and does it fit the recommended positioning? Say plainly if the market analysis points elsewhere.
 - **Assumptions to validate:** the beliefs this feature depends on that have not been tested. Because the idea did not come from research, this list matters more than usual.
 
-## Step 3: Write the stories
+## Step 3: Verify the claims the requirements depend on
+Most claims in a market analysis never affect a decision. The ones that justify this feature or become constraints on it do, so check those before writing stories.
+
+1. List the 3 to 5 external claims that the "Why this opportunity" section and the constraints rely on. Prioritise legal and regulatory claims, competitor capabilities used to argue a gap, and any figure used in a success metric.
+2. Re-check each one with WebSearch or WebFetch against a primary source (legislation, a regulator, the vendor's own product page or press release, a company filing) or an expert source (a law firm, a recognised analyst). A legal or regulatory claim can't rest only on a vendor blog or a news summary.
+3. Read the claim's exact wording against the source. Watch for claims that are broader than the source supports, for example "X is banned" when only a specific form of X is.
+4. Give each claim a verdict:
+   - **verified:** the source supports the claim as worded
+   - **corrected:** the source supports a narrower or different version, which you use instead
+   - **unverified:** no adequate source found, so the requirements must not depend on it without saying so
+
+Add a "Claims checked" section to the requirements with a table of claim, verdict, corrected wording if any, and source URL. Use the corrected wording everywhere in the requirements.
+
+If any claim was corrected, add a "Later corrections" section to the end of the market analysis file (or a new entry in it) with the date, the original wording, the corrected wording and the source. Don't rewrite the original analysis text.
+
+## Step 4: Write the stories
 Write 3 to 5 user stories in the form "As a [persona], I want [goal], so that [benefit]". For each story:
 - Name the persona file it is written for
 - Write acceptance criteria in Given/When/Then form, including at least one edge case or failure case
 - Note any constraint from the product context that it must respect (consent, data separation, explainability)
+- **Match the persona's setup.** Check the persona's `organisation`, `markets` and `stack` in their front matter. Only name a tool, company or market in a story if it is true for that persona. Where the feature has to work across customers with different tools, describe it neutrally, for example "the customer's CRM (Vault CRM or Veeva CRM)" or "the customer's video platform (Teams or Zoom)".
 
-## Step 4: Write the one-page spec
+## Step 5: Write the one-page spec
 Include the problem statement, proposed solution, success metrics (with how each would be measured), risks and open questions, and what is out of scope.
 
-## Step 5: Write the file
+## Step 6: Write the file
 Get today's date with Bash (`date +%Y-%m-%d`). Write `outputs/requirements-{DATE}-{feature-slug}.md`, where the slug is two to four words from the feature name in lower case with hyphens. At the top, record:
 - **Source:** market gap or independent feature
 - **Based on:** a link to the market analysis, or "no market analysis" if none was used

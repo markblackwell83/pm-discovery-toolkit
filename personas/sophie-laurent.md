@@ -2,6 +2,8 @@
 name: Sophie Laurent
 role: European Brand Lead, Immunology
 organisation: Corvane Pharma (fictional)
+markets: Europe (14 markets)
+stack: Market research agencies, advisory boards, CRM notes
 group: Insight users
 impact_areas: [market-insight, analytics-validation]
 summary: Wants to hear what doctors actually say about her brand and whether key messages land. Has never been given access to APEX.

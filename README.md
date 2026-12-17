@@ -23,11 +23,11 @@ flowchart LR
     A[Product context] --> B["/market-analysis"]
     B --> C{PM picks a gap}
     I[PM's own feature idea] --> C2{Optional: check against<br/>market analysis}
-    C --> D["/requirements"]
+    C --> D["/requirements<br/>(key claims re-checked at source)"]
     C2 --> D
-    D --> S["Select affected personas<br/>+ missed-reviewer check"]
+    D --> S["Select affected personas<br/>+ missed-reviewer check<br/>+ consistency check"]
     S --> E["Persona review<br/>(one agent per persona, in parallel,<br/>every verdict cites the persona file)"]
-    E --> F{PM decides}
+    E --> F{"PM decides<br/>(changes ranked Must, Should, Could)"}
     F -->|accept all or some| G[Revised requirements]
     G --> R["Confirmation round<br/>(only personas who raised concerns)"]
     F -->|close without changes| G2[Requirements unchanged,<br/>feedback recorded]
@@ -78,6 +78,10 @@ To use it for your own product, replace `context/product.md` and the files in `p
 
 **Every verdict has to cite the persona file.** In the first SSO review, all twelve personas supported the main story. That might be right, or it might be simulated customers being agreeable. Each verdict now has to quote the line in the persona file that drives it, and each persona has to suggest at least one change even to stories they support. A persona with nothing in their file to go on has to say "no direct stake" rather than invent a view. The synthesis checks the quotes against the files and flags any that don't match.
 
+**Personas are checked against their own setup.** Each persona's front matter records their organisation, markets and tools. Before the review, the loop checks that no story puts a persona in a tool, company or market that isn't theirs, and rewrites the wording to be neutral where it can. Persona agents are also told to react as if the feature were offered at their own company and to say so if a story doesn't fit them.
+
+**Proposed changes are ranked.** One review ended with fifteen suggested changes in a flat list, which is too many to decide on. Changes are now grouped as Must (resolves a blocker), Should (resolves concerns shared by several personas or a conflict) and Could (everything else), so the PM can accept all the Must changes in one step and see clearly when declining one leaves a blocker open.
+
 **A confirmation round, only where it's needed.** Accepting changes doesn't prove they fixed anything. After a revision, the loop sends the changed stories back only to the personas who raised concerns or blockers about them, and asks whether each issue is resolved. It allows one more revision at most, then records anything still open.
 
 **Persona agents run on a smaller model.** Playing a well-described persona doesn't need the most capable model, so persona agents default to Sonnet and the synthesis, which needs the most judgement, stays on the main model. This probably saves more than persona selection does.
@@ -93,6 +97,10 @@ To use it for your own product, replace `context/product.md` and the files in `p
 - checks what each vendor says it does before including it
 - compares each run against the previous one and explains anything added or removed
 
+**A legal claim that was broader than the law.** The market analysis said the EU AI Act prohibits inferring employees' emotions at work, and the rep-first coaching requirements repeated it as a constraint. The ban actually covers emotion recognition based on biometric data such as voice or facial expression, and the claim partly rested on a vendor blog. The research step had sourced it, but nobody had checked the exact wording against the law before it shaped the requirements. The requirements command now picks out the three to five claims a feature depends on and re-checks each against a primary or expert source before writing stories. It marks each one as verified, corrected or unverified, and records corrections in the market analysis without rewriting the original.
+
+**A story that put a persona in the wrong tool.** One story placed the regional sales manager in Vault CRM when her company uses Veeva CRM, and a technology director reviewed an integration at a company he doesn't work for. The personas played along. The consistency check described above now catches this before any agents run.
+
 **Simulated feedback can look like evidence.** Persona feedback is useful for preparing better questions and spotting likely objections, but it reflects the persona file rather than real customers. The commands label it as simulated, require every verdict to cite its persona file, and end with an interview guide for checking the findings with real users.
 
 ## Limitations
@@ -106,7 +114,7 @@ To use it for your own product, replace `context/product.md` and the files in `p
 ```
 .claude/commands/   The four commands
 context/            Product context and the list of impact areas
-personas/           One file per simulated customer, tagged by impact area
+personas/           One file per simulated customer, tagged with impact areas, markets and tools
 outputs/            Generated analyses, requirements and reviews
 ```
 

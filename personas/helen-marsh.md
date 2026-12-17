@@ -2,6 +2,8 @@
 name: Helen Marsh
 role: Head of Customer Engagement Excellence
 organisation: Corvane Pharma (fictional)
+markets: Europe and UK (14 markets)
+stack: Veeva Vault CRM, Microsoft Teams, central data lake, Power BI
 group: Buyers and leaders
 impact_areas: [commercial-value, field-coaching, integrations, analytics-validation]
 summary: Owns the ADVANCE AI renewal. Needs to prove APEX moves field performance before Veeva's AI makes it look optional.

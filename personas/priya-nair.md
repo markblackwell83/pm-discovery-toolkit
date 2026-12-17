@@ -2,6 +2,8 @@
 name: Dr Priya Nair
 role: Rheumatologist
 organisation: Lakeside Specialty Group (fictional)
+markets: US (Illinois)
+stack: Epic EHR, meets reps in person and on Zoom
 group: The other side of the conversation
 impact_areas: [recording-consent, data-protection, us-market]
 summary: A US doctor being asked to consent to her calls with reps being recorded and analysed. Wants to know why and who sees it.

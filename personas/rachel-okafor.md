@@ -2,6 +2,8 @@
 name: Rachel Okafor
 role: Regional Sales Manager
 organisation: Halcyon Pharma (fictional)
+markets: UK
+stack: Veeva CRM, Microsoft Teams, Excel
 group: Buyers and leaders
 impact_areas: [field-coaching, individual-scoring, integrations]
 summary: Gets an APEX report every month and rarely opens it. Needs to know who to coach on what this week.

@@ -2,6 +2,8 @@
 name: Dr Anja Becker
 role: Data Protection Officer, Europe
 organisation: Halcyon Pharma (fictional)
+markets: Halcyon EU affiliates
+stack: None of her own, reviews tools for data protection
 group: Gatekeepers
 impact_areas: [data-protection, access-control, individual-scoring, recording-consent]
 summary: Must sign off the data protection impact assessment before ADVANCE AI goes into Germany. Thinks in lawful basis, retention and transfers.

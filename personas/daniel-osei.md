@@ -2,6 +2,8 @@
 name: Daniel Osei
 role: Field Training and Development Manager, UK
 organisation: Halcyon Pharma (fictional)
+markets: UK
+stack: AI roleplay tool (trial), training materials
 group: Insight users
 impact_areas: [training, field-coaching, individual-scoring]
 summary: Designs training for 120 UK reps. Wants to know which skills are actually weak in real calls so training stops being guesswork.
