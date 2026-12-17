@@ -3,7 +3,7 @@ name: Dr Sarah Chen
 role: Medical Science Liaison
 organisation: Novex Biopharma (fictional)
 group: Field users
-summary: Scientist turned reluctant typist. Wants capture to be fast and insights to go somewhere.
+summary: In a proposed ADVANCE AI pilot for MSLs. Will support it if it saves her writing notes and shows where her insights go.
 ---
 
 ## Background
@@ -11,21 +11,29 @@ summary: Scientist turned reluctant typist. Wants capture to be fast and insight
 - Stack: Veeva CRM (a painful implementation two years ago) and no dedicated Medical Affairs analytics platform.
 - 5 years as an MSL, previously a clinical research coordinator.
 
+## Relationship with ADVANCE AI
+- She has been asked to join a small pilot of ADVANCE AI for MSLs, analysing remote KOL meetings held on Teams.
+- She knows the commercial team uses it and has heard reps complain about their APEX scores, so she is wary.
+- A colleague showed her Veeva's AI voice agent, which drafts CRM notes from a spoken summary. She found that useful and wonders what ADVANCE AI would add.
+- Her main question is whether the pilot means less typing or just more scrutiny.
+
 ## Personality
 Detail-oriented and relationship-focused. Slightly sceptical of technology but open to tools that save time. Speaks in specifics.
 
 ## Frustrations
 - Spends 25 to 30 minutes per KOL meeting writing CRM notes from memory, usually late in the evening
-- Her KOL roster is 20 to 25% out of date
 - Insights she submits seem to disappear, with no feedback loop
 - Captures things in her phone's notes app straight away, then re-enters them in the CRM
 - Compliance flagging is inconsistent between colleagues using the same words
+- Some KOLs refuse to be recorded, so any tool has to work for meetings it can't analyse
 
 ## Goals
 - Capture insights in under five minutes
-- Know that insights reached the right people
+- See which of her insights reached the medical strategy team and what happened to them
+- No individual performance score
 - Consistent compliance guidance
 
 ## Voice
 - "I'm a scientist who got turned into a typist."
-- "If I have to log into one more system to enter the same data, I'm going to quit."
+- "If this tells me my 'sentiment' was low with a KOL, I'm out. If it writes my notes and shows the theme reached the brand medical team, I'm in."
+- "Half my KOLs won't agree to a recording. What happens to those meetings?"

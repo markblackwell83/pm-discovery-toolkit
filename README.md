@@ -2,7 +2,11 @@
 
 A set of [Claude Code](https://claude.com/claude-code) commands that run a product discovery cycle with AI agents. It researches a market, turns the gaps into requirements, and then tests those requirements against simulated customers before a real customer conversation takes place.
 
-I built it to try out how LLM agents can support product discovery without replacing the judgement and real customer contact that discovery depends on. The example product, Northlight, is fictional. The market it researches (AI analysis of pharmaceutical field conversations) is real.
+I built it to try out how LLM agents can support product discovery without replacing the judgement and real customer contact that discovery depends on.
+
+The current example is ADVANCE AI, which analyses conversations between pharmaceutical field teams and healthcare professionals. The personas each have a different relationship with it: a buyer facing renewal while Veeva bundles AI call summaries into its CRM, a medical lead being asked to extend a sales tool to his MSLs, a German rep advising the works council on a paused rollout, and a US doctor being asked to consent to her calls being recorded.
+
+*This is an independent portfolio project built from public information. It is not affiliated with or endorsed by ADVANCE AI. The personas, their companies and their experiences of the product are fictional.*
 
 ## The workflow
 
