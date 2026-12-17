@@ -1,0 +1,76 @@
+# PM Discovery Toolkit
+
+A set of [Claude Code](https://claude.com/claude-code) commands that run a product discovery cycle with AI agents. It researches a market, turns the gaps into requirements, and then tests those requirements against simulated customers before a real customer conversation takes place.
+
+I built it to try out how LLM agents can support product discovery without replacing the judgement and real customer contact that discovery depends on. The example product, Northlight, is fictional. The market it researches (AI analysis of pharmaceutical field conversations) is real.
+
+## The workflow
+
+```mermaid
+flowchart LR
+    A[Product context] --> B["/market-analysis"]
+    B --> C{PM picks a gap}
+    C --> D["/requirements"]
+    D --> E["Persona review<br/>(one agent per persona, in parallel)"]
+    E --> F{PM accepts changes}
+    F --> G[Revised requirements]
+    D -.-> H["/voice-of-customer<br/>(interactive interview)"]
+    H -.-> G
+```
+
+| Command | What it does | Output |
+|---|---|---|
+| `/market-analysis` | Researches competitors, trends and gaps on the web, with a source for every claim, and checks the previous analysis for anything that no longer holds | `outputs/market-analysis-{date}.md` |
+| `/requirements` | Picks one gap from the analysis and writes user stories, Given/When/Then acceptance criteria and a one-page spec | `outputs/requirements-{date}.md` |
+| `/voice-of-customer` | Runs an interactive interview with one persona, who can stress-test a story or react to a pitch | `outputs/voc-{persona}-{date}.md` |
+| `/discovery-loop` | Chains the steps together, sends the requirements to every persona in parallel, combines the feedback and revises the stories | `outputs/persona-review-{date}.md` |
+
+## Getting started
+
+1. Install [Claude Code](https://docs.claude.com/en/docs/claude-code/overview).
+2. Clone this repo and open a terminal in it.
+3. Run `claude`, then type `/discovery-loop` for the full cycle, or any single command from the table above.
+
+To use it for your own product, replace `context/product.md` and the files in `personas/`. The commands read whatever is there, so nothing else needs to change.
+
+## Design decisions
+
+**Product context lives in one file.** Every command reads `context/product.md`, so the same commands work for any product. My first version had the product and job description written into each prompt, which meant editing four files every time anything changed.
+
+**Personas are files, not prompt text.** Each persona has a role, tools, frustrations, goals and a few lines in their own voice. Adding a persona means adding a file. The specific details (a six-month IT security review, a works council in Germany, 25 minutes writing notes after each meeting) are what stop the personas giving generic, agreeable answers.
+
+**Personas are told to push back.** Without that instruction, simulated customers tend to like everything. The prompt asks them to challenge vague claims, raise compliance concerns unprompted, and say when something would solve their problem as well as when it wouldn't.
+
+**The personas include someone who never uses the product.** The rheumatologist is the person on the other side of the recorded conversation. Including her brings up consent and trust issues that the buyer and user personas would miss.
+
+**Parallel review, then synthesis.** `/discovery-loop` gives each persona its own agent so their feedback stays independent, then compares the results. The most useful output is usually the conflicts between personas, for example a manager wanting visibility that a rep sees as surveillance.
+
+**A human makes the decisions.** The loop stops for the PM to choose which gap to pursue and which changes to accept. The agents do the research, drafting and critique. They don't decide.
+
+## What went wrong, and what I changed
+
+**A competitor that wasn't a competitor.** An early market analysis listed a vendor as a direct competitor for MSL insight. When I reran the research six months later, reading the vendor's own site showed it was a general AI agent platform. The original claim had come from a third-party list. As a result, the market analysis command now:
+- requires a source URL and date for every claim
+- checks what each vendor says it does before including it
+- compares each run against the previous one and explains anything added or removed
+
+**Simulated feedback can look like evidence.** Persona feedback is useful for preparing better questions and spotting likely objections, but it reflects the persona file rather than real customers. The commands label it as simulated and end by listing what needs checking with real users.
+
+## Limitations
+
+- Persona reactions are only as good as the persona files. They are hypotheses about users, not research findings.
+- Web research can miss recent or paywalled information, so claims marked **[unverified]** need checking by hand.
+- Nothing here is evaluated systematically yet. A useful next step would be to score generated stories against a checklist (testable criteria, edge cases covered, constraints respected) and track that across prompt changes.
+
+## Repo structure
+
+```
+.claude/commands/   The four commands
+context/            Product context read by every command
+personas/           One file per simulated customer
+outputs/            Generated analyses, requirements and reviews
+```
+
+## Author
+
+Mark Blackwell, Senior Product Manager. [LinkedIn](https://www.linkedin.com/in/REPLACE-WITH-YOUR-PROFILE)
