@@ -81,10 +81,12 @@ Write the synthesis yourself, not with a subagent.
 ### Rank the proposed changes
 Propose specific changes to the requirements, numbered continuously and grouped:
 - **Must:** resolves a blocker, or a condition a persona said would become a blocker. Every blocker needs at least one Must change, or an explicit note that no change can resolve it.
-- **Should:** resolves concerns raised by two or more personas, or a conflict between personas
-- **Could:** an improvement raised by one persona, or a nice-to-have
+- **Should:** resolves concerns raised by two or more personas, or a conflict between personas, **or addresses an item on any reviewing persona's "What would make them say no" list**, even if only one persona raised it and they didn't call it a blocker
+- **Could:** an improvement raised by one persona that isn't on their "say no" list, or a nice-to-have
 
-Within each group, order changes by how many personas they help. For each change, name the personas and the blocker or theme it addresses. Keep the full list in the persona review, grouped the same way.
+Before finalising the groups, check every Could change against the "What would make them say no" section of the persona who raised it. Promote any that match to Should, and note the matching "say no" item. A gatekeeper can stop a deal over a single item on that list without ever calling it a blocker in a review.
+
+Within each group, order changes by how many personas they help. For each change, name the personas and the blocker, theme or "say no" item it addresses. Keep the full list in the persona review, grouped the same way.
 
 **Checkpoint:** show the matrix, the blockers and any weak verdicts. Then show the Must changes in full, and the Should and Could changes as one line each. Ask the user to choose one of:
 - **Accept all** of the proposed changes

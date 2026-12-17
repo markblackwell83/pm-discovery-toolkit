@@ -76,3 +76,13 @@ No previous `outputs/market-analysis-*.md` exists in this repository, so there i
 25. https://www.eversheds-sutherland.com/en/global/insights/eu-ai-act-prohibited-and-high-risk-systems-in-employment — accessed 17 Dec 2026
 26. https://www.crowell.com/en/insights/client-alerts/artificial-intelligence-and-human-resources-in-the-eu-a-2026-legal-overview — 2026, accessed 17 Dec 2026
 27. https://eur-lex.europa.eu/eli/reg/2024/1689/oj (Regulation (EU) 2024/1689, the AI Act: Article 3(39) defines emotion recognition systems by reference to biometric data, Article 5(1)(f) prohibits them in the workplace). Added in a manual correction, not fetched during the research run.
+
+## Later corrections
+
+### 2026-12-17 (from the CRM-neutral APEX benchmark requirements)
+- **Original:** "Veeva's Agentic Call Report and Voice Agent turn dictated notes into compliant call reports" (executive summary), with "AI Agents for Vault CRM available 3 Dec 2025" listed alongside Agentic Call Report.
+  **Corrected:** Veeva AI Agents (Pre-call, Voice and Free Text Agents) became available in Vault CRM on 3 Dec 2025. Agentic Call Report is a separate capability that Veeva lists as "Early" (1–10 customers), not part of that launch.
+  **Source:** https://www.veeva.com/eu/resources/veeva-ai-agents-now-available-to-increase-productivity-and-customer-centricity/ ; https://www.veeva.com/medtech/products/commercial/ai-in-vault-crm/
+- **Original:** "Customers increasingly run both Veeva and Salesforce" (Gap B).
+  **Status:** unverified. No primary source found. Supported instead: the top pharma CRM market is split between Veeva and Salesforce, and Veeva CRM customers are moving to Vault CRM.
+  **Source checked:** https://www.nasdaq.com/articles/veevas-vault-crm-emerging-standard-top-biopharma
