@@ -58,6 +58,18 @@ Add `all personas` to send a feature to every persona, or `persona model: haiku`
 
 To use it for your own product, replace `context/product.md` and the files in `personas/`. The commands read whatever is there, so nothing else needs to change.
 
+## Examples
+
+Three complete runs are in `outputs/`, all using the ADVANCE AI personas. Start with the benchmark, the only one that used every step of the current workflow.
+
+| Feature | Source | What happened | Files |
+|---|---|---|---|
+| **CRM-neutral APEX benchmark** (start here) | Gap from the market analysis | The claims check corrected one claim and set aside another. The missed-reviewer check added three personas, who raised three of the four blockers. Must and Should changes were accepted, and the confirmation round left every blocker partly resolved, with the technology director still unable to approve. | [Requirements](outputs/requirements-2026-12-17-crm-neutral-apex-benchmark.md), [persona review](outputs/persona-review-2026-12-17-crm-neutral-apex-benchmark.md), [interview guide](outputs/interview-guide-2026-12-17-crm-neutral-apex-benchmark.md) |
+| **Rep-first coaching** | Gap from the market analysis | Every reviewer supported the principle, but the blockers were about proving outcomes and integration effort, not privacy. Closed without changes. The interview guide was written by hand after the run. | [Requirements](outputs/requirements-2026-12-17-rep-first-coaching.md), [persona review](outputs/persona-review-2026-12-17-rep-first-coaching.md), [interview guide](outputs/interview-guide-2026-12-17-rep-first-coaching.md) |
+| **Single sign-on** | Independent feature | All twelve personas supported it, and none ranked it above their real problems. The review recommended splitting it into a small hygiene track and a strategic access model. Closed without changes. | [Requirements](outputs/requirements-2026-12-17-sso-user-provisioning.md), [persona review](outputs/persona-review-2026-12-17-sso-user-provisioning.md) |
+
+The market analysis behind all three is [market-analysis-2026-12-17.md](outputs/market-analysis-2026-12-17.md). The earlier runs used earlier versions of the workflow, and several of the lessons below came from them.
+
 ## Design decisions
 
 **Product context lives in one file.** Every command reads `context/product.md`, so the same commands work for any product. My first version had the product and job description written into each prompt, which meant editing four files every time anything changed.
